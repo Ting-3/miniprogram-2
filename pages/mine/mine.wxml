@@ -1,0 +1,44 @@
+<view class="mine-box">
+  <!-- 用户头部区域 -->
+  <view class="user-header">
+    <!-- 未登录：显示登录按钮 -->
+    <block wx:if="{{!userInfo}}">
+      <view class="avatar-empty"></view>
+      <text class="title">电影爱好者</text>
+      <button class="login-btn" bindtap="wxLogin">微信一键登录</button>
+      <text class="tip">暂无收藏影片，快去添加吧</text>
+    </block>
+    <!-- 已登录：展示微信头像昵称 -->
+    <block wx:else>
+      <image class="avatar" src="{{userInfo.avatarUrl}}" mode="aspectFill"></image>
+      <text class="nick">{{userInfo.nickName}}</text>
+      <button bindtap="logout" class="logout-btn">退出登录</button>
+    </block>
+  </view>
+
+  <!-- 我的收藏区域 -->
+  <view class="collect-title">我的收藏</view>
+  
+  <!-- 收藏列表 -->
+<view wx:if="{{collectList.length > 0}}" class="collect-list">
+  <view 
+    wx:for="{{collectList}}" 
+    wx:key="id" 
+    class="movie-item"
+    bindtap="goToDetail"
+    data-id="{{item.id}}"
+  >
+    <image class="movie-image" src="{{item.img}}" mode="aspectFill"></image>
+    <view class="movie-info">
+      <text class="movie-title">{{item.name}}</text>
+      <text class="movie-year">导演：{{item.director}}</text>
+      <text class="movie-rating">评分：{{item.score}}</text>
+    </view>
+  </view>
+</view>
+  
+  <!-- 空状态 -->
+  <view wx:elif="{{collectList.length === 0}}" class="empty-tip">
+    暂无收藏影片，快去添加吧
+  </view>
+</view>

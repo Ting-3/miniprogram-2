@@ -1,0 +1,50 @@
+.container {
+  padding-bottom: 40rpx;
+}
+.detail-img {
+  width: 100%;
+  /* 高度不设固定值，让 mode="widthFix" 自动适配 */
+  border-radius: 16rpx;
+  background: #eee;
+}
+.detail-pic {
+  width: 100%;
+  /* 不要写死固定height，原图比例自适应 */
+}
+.poster-box {
+  width: 100%;
+}
+.poster-img {
+  width: 100%;
+  /* 不要写 height:xxxrpx; */
+}
+.info-card {
+  margin: 20rpx 0;
+}
+.movie-name {
+  font-size: 36rpx;
+  margin-bottom: 10rpx;
+}
+.row {
+  margin-top: 10rpx;
+}
+.label {
+  color: #666;
+  width: 100rpx;
+}
+.desc-card {
+  margin-bottom: 30rpx;
+}
+.desc-text {
+  line-height: 1.6;
+  margin-top: 10rpx;
+}
+.collect-btn {
+  background: #ff4d4f;
+  color: #fff;
+  border-radius: 50rpx;
+}
+.loading {
+  margin-top: 100rpx;
+  color: #999;
+}

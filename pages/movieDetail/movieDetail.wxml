@@ -1,0 +1,34 @@
+<view wx:if="{{movie}}" class="container pad10">
+  <!-- 电影大图 -->
+  <image src="{{movie.img}}" class="detail-img" mode="widthFix"></image>
+
+  <!-- 基础信息 -->
+  <view class="info-card card pad15">
+    <view class="flex-between">
+      <text class="movie-name text-bold">{{movie.name}}</text>
+      <text class="text-red">评分 {{movie.score}}</text>
+    </view>
+    <view class="row flex-row">
+      <text class="label">类型：</text>
+      <text>{{movie.type}}</text>
+    </view>
+    <view class="row flex-row">
+      <text class="label">导演：</text>
+      <text>{{movie.director}}</text>
+    </view>
+    <view class="row flex-row">
+      <text class="label">主演：</text>
+      <text>{{movie.actor}}</text>
+    </view>
+  </view>
+
+  <!-- 剧情简介 -->
+  <view class="desc-card card pad15">
+    <text class="text-bold">剧情简介</text>
+    <text class="desc-text">{{movie.desc}}</text>
+  </view>
+  <button bindtap="toggleCollect">
+      {{isCollect ? "取消收藏" : "收藏影片"}}
+  </button>
+</view>
+<view wx:else class="flex-center loading">加载中...</view>

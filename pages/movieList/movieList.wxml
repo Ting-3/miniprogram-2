@@ -1,0 +1,16 @@
+<!-- 搜索框 -->
+<view class="search-wrap">
+    <input class="search-input" placeholder="搜索影片..." bindinput="onSearchInput" />
+</view>
+
+<!-- 标题 -->
+<view class="title text-bold pad10">全部影片</view>
+
+<!-- 网格列表 -->
+<view class="list-wrap">
+    <!-- 添加 bindtap 点击事件，传递影片 id -->
+    <view wx:for="{{filteredData}}" wx:key="id" class="movie-item" bindtap="goToDetail" data-id="{{item.id}}">
+      <image src="{{item.img}}" class="movie-img" mode="aspectFill"></image>
+        <text class="movie-name">{{item.name}}</text>
+    </view>
+</view>

@@ -1,0 +1,33 @@
+<!-- 搜索框 -->
+<view class="search-box card pad15">
+  <input placeholder="输入电影名称搜索" bindinput="inputSearch" value="{{searchVal}}"/>
+</view>
+
+<!-- 轮播Banner -->
+<swiper class="banner" indicator-dots circular autoplay interval="3000">
+  <swiper-item wx:for="{{bannerList}}" wx:key="*this">
+    <image src="{{item}}" class="banner-img" mode="aspectFill"></image>
+  </swiper-item>
+</swiper>
+
+<!-- 分类导航 -->
+<view class="nav flex-row">
+  <view class="nav-item flex-center" wx:for="{{navList}}" wx:key="type" bindtap="tapNav" data-type="{{item.type}}">
+    {{item.name}}
+  </view>
+</view>
+
+<!-- 标题 -->
+<view class="title text-bold">今日精选推荐</view>
+
+<!-- 电影列表 -->
+<scroll-view scroll-y class="movie-wrap">
+  <view class="movie-item flex-row card pad15" wx:for="{{showMovieList}}" wx:key="id" bindtap="goDetail" data-id="{{item.id}}">
+    <image src="{{item.img}}" class="movie-img"></image>
+    <view class="movie-info flex-col">
+      <text class="movie-name text-bold">{{item.name}}</text>
+      <text class="movie-score text-red">评分 {{item.score}}</text>
+      <text class="movie-type text-gray">{{item.type}}</text>
+    </view>
+  </view>
+</scroll-view>
